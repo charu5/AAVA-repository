@@ -1,0 +1,152 @@
+SDLC Use Case: Online Order Cancellation System
+
+Let's take a simple real-world example of an Order Cancellation Feature in an E-commerce Application.
+
+This BRD describes what the business needs, why the feature is required, and what the development team should deliver.
+
+1. Document Overview
+Field	Details
+Document Name	Business Requirements Document (BRD)
+Project Name	Online Order Cancellation
+Version	1.0
+Prepared By	Business Analyst
+Date	09-Dec-2026
+Status	Draft
+Stakeholders	Business Team, Product Owner, Development Team, QA Team
+2. Business Problem
+Current Situation (AS-IS)
+
+Customers cannot cancel orders directly through the application.
+
+Currently:
+
+Customer places an order.
+Customer wants to cancel the order.
+Customer contacts customer support.
+Support team manually cancels the order.
+
+Business Challenges:
+
+Customers must depend on customer support.
+Cancellation takes approximately 2 days.
+Support receives around 300 cancellation requests per month.
+Customer satisfaction is affected.
+3. Business Objective
+Expected Situation (TO-BE)
+
+Customers should be able to cancel eligible orders directly from the application without contacting customer support.
+
+Business Goals:
+
+Enable self-service order cancellation.
+Reduce customer support requests.
+Improve customer experience.
+Reduce cancellation processing time.
+4. Project Scope
+In Scope
+Add a Cancel Order button.
+Allow cancellation before shipment.
+Display cancellation confirmation.
+Update order status.
+Send cancellation notification.
+Out of Scope
+Cancellation after shipping.
+Product returns.
+Product exchanges.
+Refund processing enhancements.
+5. Business Requirements
+BR ID	Business Requirement	Priority
+BR-001	Customers should be able to cancel orders online.	High
+BR-002	Cancellation should be allowed only before shipping.	High
+BR-003	Customers should receive confirmation after cancellation.	High
+BR-004	Order status should change to Cancelled.	High
+BR-005	Customers should receive an email notification.	Medium
+6. Functional Requirements
+
+Functional requirements explain how the system should behave.
+
+FR ID	Functional Requirement
+FR-001	System shall display a Cancel Order button for eligible orders.
+FR-002	System shall check the order status before cancellation.
+FR-003	System shall display a confirmation popup.
+FR-004	System shall update order status to Cancelled.
+FR-005	System shall send a cancellation confirmation email.
+7. Non-Functional Requirements
+NFR ID	Requirement
+NFR-001	Cancellation response should be displayed within 3 seconds under normal operating conditions.
+NFR-002	Only authenticated customers can cancel their own orders.
+NFR-003	The system should support mobile and desktop devices.
+NFR-004	Cancellation actions should be recorded for auditing.
+8. Business Rules
+Rule ID	Business Rule
+BRL-001	Orders can be cancelled only before shipment.
+BRL-002	Shipped orders cannot be cancelled.
+BRL-003	Cancelled orders cannot be cancelled again.
+BRL-004	Only the customer who placed the order can cancel it.
+9. Use Case
+Use Case ID: UC-001
+
+Use Case Name: Cancel Order
+
+Actor: Customer
+
+Preconditions:
+
+Customer must be logged in.
+Customer must have an existing order.
+Order must not have been shipped.
+Main Flow
+Customer logs into the application.
+Customer navigates to My Orders.
+Customer selects an order.
+Customer clicks Cancel Order.
+System displays a confirmation popup.
+Customer clicks Confirm.
+System validates the order status.
+System updates the order status to Cancelled.
+Customer receives a confirmation message and email.
+Alternative Flow
+
+Scenario: Order Already Shipped
+
+Customer opens an order.
+
+System identifies that the order has shipped.
+
+Cancel Order option is unavailable.
+
+Customer sees a message:
+
+"This order cannot be cancelled because it has already been shipped."
+
+10. Acceptance Criteria
+AC ID	Acceptance Criteria
+AC-001	Given an order is not shipped, when the customer opens the order details, then the Cancel Order button should be visible.
+AC-002	Given the customer clicks Cancel Order, when the confirmation popup appears, then the customer should be able to confirm or reject the cancellation.
+AC-003	Given the customer confirms cancellation and the order is still eligible, then the system should update the status to Cancelled.
+AC-004	Given an order has shipped, then cancellation should not be allowed.
+AC-005	Given an order is successfully cancelled, then the customer should receive a confirmation email.
+11. Assumptions and Dependencies
+Assumptions
+Customers have registered accounts.
+Order status is available in the application.
+The existing system supports order status updates.
+Dependencies
+Order Management System.
+Email Notification Service.
+Customer Authentication System.
+12. Success Criteria
+
+The following are proposed business targets:
+
+KPI	Current State	Target
+Cancellation Processing Time	2 days	Under 1 minute
+Monthly Support Requests	300	Below 100
+Self-Service Cancellation	Not Available	Available
+Customer Experience	Manual Process	Automated Process
+13. Stakeholder Sign-Off
+Stakeholder	Responsibility	Approval
+Business Owner	Business requirement approval	Pending
+Product Owner	Scope approval	Pending
+Technical Lead	Technical feasibility review	Pending
+QA Lead	Testability review	Pending
